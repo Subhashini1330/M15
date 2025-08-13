@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Background Color Changer</title>
+    <style>
+        #background {
+            padding: 50px;
+            text-align: center;
+            transition: background-color 0.5s ease;
+            /* smooth color change */
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="background">
+        <h1>Changing Background Color</h1>
+        <button onclick="clickFunction()">Click Me</button>
+    </div>
+
+    <script>
+        function clickFunction() {
+            let bg = document.getElementById('background');
+            let colors = ["red", "green", "blue", "yellow", "indigo", "brown", "orange"];
+
+            const colorIndex = Math.floor(Math.random() * colors.length);
+            bg.style.backgroundColor = colors[colorIndex];
+        }
+    </script>
+
+</body>
+
+</html>

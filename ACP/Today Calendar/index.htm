@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Date Display</title>
+</head>
+
+<body>
+  <h2 id="mydatedisplay"></h2>
+
+  <script>
+    function showdate() {
+      var obj = new Date();
+
+      var day = obj.getDate();
+      var month = obj.getMonth(); // 0-based
+      var year = obj.getFullYear();
+      var dayIndex = obj.getDay(); // 0 = Sunday
+      var monthNumber = month + 1;
+
+      // Leading zero for month number
+      monthNumber = (monthNumber < 10) ? "0" + monthNumber : monthNumber;
+
+      var dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      var monthNames = ["January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"];
+
+      var dateStr = day + "/" + monthNumber + "/" + year +
+        "<br>" + dayNames[dayIndex] + ", " + monthNames[month] + " " + year;
+
+      document.getElementById("mydatedisplay").innerHTML = dateStr;
+    }
+
+    showdate();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        #counter-app {
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+
+        #seconds,
+        #milliseconds {
+            font-size: 2em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="counter-app">
+        <h1>Stopwatch</h1>
+        <p>
+            <span id="seconds">00</span> :
+            <span id="milliseconds">00</span>
+        </p>
+        <button id="start">Start</button>
+        <button id="stop">Stop</button>
+        <button id="reset">Reset</button>
+    </div>
+
+    <script>
+        window.onload = function () {
+            let sec = document.getElementById("seconds");
+            let ms = document.getElementById("milliseconds");
+            let start = document.getElementById("start");
+            let stop = document.getElementById("stop");
+            let reset = document.getElementById("reset");
+
+            let seconds = 0;
+            let milliseconds = 0;
+            let interval;
+
+            start.onclick = function () {
+                if (!interval) { // prevent multiple timers
+                    interval = setInterval(startTimer, 10);
+                }
+            };
+
+            stop.onclick = function () {
+                clearInterval(interval);
+                interval = null;
+            };
+
+            reset.onclick = function () {
+                clearInterval(interval);
+                interval = null;
+                seconds = 0;
+                milliseconds = 0;
+                sec.innerHTML = "00";
+                ms.innerHTML = "00";
+            };
+
+            function startTimer() {
+                milliseconds++;
+                if (milliseconds === 100) { // 100 * 10ms = 1 second
+                    milliseconds = 0;
+                    seconds++;
+                }
+                sec.innerHTML = (seconds < 10 ? "0" : "") + seconds;
+                ms.innerHTML = (milliseconds < 10 ? "0" : "") + milliseconds;
+            }
+        };
+    </script>
+
+</body>
+
+</html>

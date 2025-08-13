@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Shopping List</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        h1 {
+            color: blue;
+            text-align: left;
+            font-family: Algerian;
+        }
+
+        #demo {
+            height: 400px;
+            width: 300px;
+            background: lightblue;
+            padding: 10px;
+        }
+
+        label {
+            color: blue;
+            font-family: Arial, sans-serif;
+        }
+
+        button {
+            margin-top: 5px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="demo">
+        <h1>Shopping List</h1>
+        <form id="mylist">
+            <label>Enter Item</label><br>
+            <input type="text" id="inputitem" required>
+            <button type="submit">ADD</button>
+        </form>
+        <ul id="myitem"></ul>
+    </div>
+
+    <script>
+        let myform = document.getElementById("mylist");
+        let myinput = document.getElementById("inputitem");
+        let myitem = document.getElementById("myitem");
+
+        myform.addEventListener("submit", function (evt) {
+            evt.preventDefault();
+            createitem(myinput.value);
+        });
+
+        function createitem(inputitem) {
+            let items = `<li>${inputitem}
+                <button onclick="deleteelement(this)">Delete</button>
+            </li>`;
+            myitem.insertAdjacentHTML("beforeend", items);
+            myinput.value = "";
+            myinput.focus();
+        }
+
+        function deleteelement(element) {
+            element.parentElement.remove();
+        }
+    </script>
+</body>
+
+</html>
